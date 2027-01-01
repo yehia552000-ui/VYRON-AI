@@ -1,9 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYRON AI</title>
 
-الرئيسية إنشاء
-✦ مستقبل الإبداع بالذكاء الاصطناعي
-أطلق خيالك مع VYRON AI
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#08090d;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px;
+border-bottom:1px solid #292929;
+}
+.logo{
+font-size:27px;
+font-weight:bold;
+color:#d7b46a;
+}
+button{
+cursor:pointer;
+border:1px solid #a98a4c;
+border-radius:12px;
+padding:13px 20px;
+background:#17171d;
+color:white;
+}
+main{
+max-width:850px;
+margin:65px auto;
+padding:20px;
+text-align:center;
+}
+h1{font-size:35px;color:#e4c47e}
+h2{font-size:23px}
+p{color:#aaa;line-height:1.9}
+.cards{
+display:flex;
+gap:15px;
+justify-content:center;
+flex-wrap:wrap;
+margin:35px 0;
+}
+.card{
+flex:1;
+min-width:220px;
+padding:28px 15px;
+background:#15151c;
+border:1px solid #35313a;
+border-radius:18px;
+}
+.card h2{font-size:21px}
+textarea{
+width:100%;
+height:130px;
+padding:18px;
+border-radius:14px;
+border:1px solid #625239;
+background:#15151c;
+color:white;
+font-size:16px;
+}
+.create{
+margin-top:18px;
+background:linear-gradient(135deg,#b18b43,#e4cb8a);
+color:#08090d;
+font-weight:bold;
+min-width:180px;
+}
+footer{
+text-align:center;
+color:#777;
+padding:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">VYRON AI ✦</div>
+<button onclick="changeLang()" id="language">English</button>
+</header>
+
+<main>
+<h1 id="title">✦ مستقبل الإبداع بالذكاء الاصطناعي</h1>
+
+<h2 id="subtitle">أطلق خيالك مع VYRON AI</h2>
+
+<p id="description">
 حوّل أفكارك إلى صور وفيديوهات إبداعية باستخدام الذكاء الاصطناعي.
+</p>
 
-🎨 إنشاء صورة
-🎬 إنشاء فيديو
-اكتب وصف ما تريد إنشاءه
+<div class="cards">
+<div class="card">
+<h2 id="imageTitle">🎨 إنشاء صورة</h2>
+<p id="imageDesc">حوّل وصفك إلى صورة إبداعية</p>
+</div>
+
+<div class="card">
+<h2 id="videoTitle">🎬 إنشاء فيديو</h2>
+<p id="videoDesc">حوّل أفكارك إلى فيديو</p>
+</div>
+</div>
+
+<textarea id="prompt" placeholder="اكتب وصف ما تريد إنشاءه"></textarea>
+
+<br>
+
+<button class="create" id="createBtn" onclick="createNow()">
+ابدأ الإبداع ✦
+</button>
+
+</main>
+
+<footer>
+© 2027 VYRON AI - All Rights Reserved
+</footer>
+
+<script>
+let english=false;
+
+function changeLang(){
+english=!english;
+
+document.documentElement.lang=english?"en":"ar";
+document.documentElement.dir=english?"ltr":"rtl";
+
+const translations={
+title:["✦ مستقبل الإبداع بالذكاء الاصطناعي","✦ The Future of AI Creativity"],
+subtitle:["أطلق خيالك مع VYRON AI","Unleash Your Imagination with VYRON AI"],
+description:["حوّل أفكارك إلى صور وفيديوهات إبداعية باستخدام الذكاء الاصطناعي.","Turn your ideas into creative images and videos using AI."],
+imageTitle:["🎨 إنشاء صورة","🎨 Create Image"],
+imageDesc:["حوّل وصفك إلى صورة إبداعية","Turn your prompt into an image"],
+videoTitle:["🎬 إنشاء فيديو","🎬 Create Video"],
+videoDesc:["حوّل أفكارك إلى فيديو","Turn your ideas into a video"],
+createBtn:["ابدأ الإبداع ✦","Start Creating ✦"]
+};
+
+Object.keys(translations).forEach(id=>{
+document.getElementById(id).textContent=
+translations[id][english?1:0];
+});
+
+document.getElementById("prompt").placeholder=
+english?"Describe what you want to create":"اكتب وصف ما تريد إنشاءه";
+
+document.getElementById("language").textContent=
+english?"العربية":"English";
+}
+
+function createNow(){
+alert(english?
+"AI generation service will be connected soon!":
+"سيتم ربط خدمة إنشاء الصور والفيديوهات قريباً!");
+}
+</script>
+
+</body>
+</html>
